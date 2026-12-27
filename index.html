@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MUHAMMAD AFIF AFNAN BIN MOHD ZAILANI | e-Portfolio</title>
+  <meta name="description" content="e-Portfolio of MUHAMMAD AFIF AFNAN BIN MOHD ZAILANI: Mobile Programming labs 1 to 5 and projects 1 and 2 (QuizShake, SDG 4 Quality Education).">
+  <meta name="theme-color" content="#C5192D">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%93%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: light dark;
+      /* SDG 4 (Quality Education) red */
+      --primary: #C5192D;
+      --primary-dark: #8f0f1f;
+      --accent: #B5132A;
+      --on-primary: #ffffff;
+      --bg: #f6f6f8;
+      --card: #ffffff;
+      --ink: #1c1c22;
+      --muted: #565a66;
+      --border: #e2e2e9;
+      --soft: #fdecee;
+      --shadow: 0 6px 20px rgba(20, 20, 40, 0.07);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --accent: #ff7d8c;
+        --bg: #111116;
+        --card: #1b1b22;
+        --ink: #f2f2f6;
+        --muted: #b6b9c6;
+        --border: #2c2c36;
+        --soft: #2a1519;
+        --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      }
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    img { max-width: 100%; height: auto; }
+    a { color: var(--accent); }
+    a:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    .container { width: min(1100px, 100% - 32px); margin-inline: auto; }
+    .skip { position: absolute; left: -999px; top: 8px; background: var(--primary); color: var(--on-primary); padding: 8px 14px; border-radius: 8px; z-index: 100; }
+    .skip:focus { left: 8px; }
+
+    /* ---------- Navigation ---------- */
+    .topnav {
+      position: sticky; top: 0; z-index: 50;
+      background: color-mix(in srgb, var(--card) 88%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topnav .container { display: flex; align-items: center; gap: 16px; }
+    .brand { font-weight: 800; color: var(--accent); white-space: nowrap; padding: 14px 0; text-decoration: none; }
+    .topnav ul { list-style: none; display: flex; gap: 4px; margin: 0; padding: 8px 0; overflow-x: auto; margin-left: auto; scrollbar-width: none; }
+    .topnav ul::-webkit-scrollbar { display: none; }
+    .topnav li a {
+      display: block; padding: 8px 14px; border-radius: 999px; text-decoration: none;
+      color: var(--ink); font-weight: 600; font-size: 0.95rem; white-space: nowrap;
+    }
+    .topnav li a:hover { background: var(--soft); }
+    .topnav li a.active { background: var(--primary); color: var(--on-primary); }
+
+    /* ---------- Hero / profile ---------- */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff; padding: 56px 0 64px;
+    }
+    .hero-grid { display: grid; gap: 32px; grid-template-columns: 1.4fr 1fr; align-items: start; }
+    .eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.8rem; font-weight: 700; opacity: 0.9; margin: 0 0 8px; }
+    .hero h1 { font-size: clamp(1.7rem, 4.5vw, 2.8rem); line-height: 1.15; margin: 0 0 16px; }
+    .lead { font-size: 1.08rem; margin: 0 0 20px; max-width: 60ch; }
+    .sdg-line { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 24px; }
+    .sdg-badge { background: #fff; color: var(--primary-dark); font-weight: 800; padding: 4px 12px; border-radius: 999px; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 999px;
+      background: var(--primary); color: var(--on-primary); text-decoration: none; font-weight: 700;
+      border: 2px solid var(--primary); transition: transform .15s ease, background .15s ease;
+    }
+    .btn:hover { background: var(--primary-dark); border-color: var(--primary-dark); transform: translateY(-1px); }
+    .hero .btn { background: #fff; color: var(--primary-dark); border-color: #fff; }
+    .hero .btn:hover { background: #ffe5e8; border-color: #ffe5e8; }
+    .hero .btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.8); }
+    .hero .btn-ghost:hover { background: rgba(255,255,255,.15); border-color: #fff; }
+    .profile { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.35); border-radius: 18px; padding: 22px; }
+    .profile h2 { margin: 0 0 12px; font-size: 1.1rem; }
+    .profile dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0 0 18px; }
+    .profile dt { font-weight: 700; opacity: 0.85; }
+    .profile dd { margin: 0; font-weight: 600; word-break: break-word; }
+    .profile ul { margin: 0; padding-left: 20px; }
+    .profile li { margin-bottom: 6px; }
+
+    /* ---------- Sections ---------- */
+    section { padding: 64px 0 8px; scroll-margin-top: 64px; }
+    section h2 { font-size: clamp(1.5rem, 3.5vw, 2rem); margin: 0 0 8px; }
+    section h2::after { content: ""; display: block; width: 56px; height: 4px; background: var(--primary); border-radius: 4px; margin-top: 10px; }
+    .section-intro { color: var(--muted); margin: 14px 0 28px; max-width: 70ch; }
+    .grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+    .grid.two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
+
+    /* ---------- Cards ---------- */
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 22px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px;
+    }
+    .card h3 { margin: 0; font-size: 1.25rem; }
+    .tag { align-self: flex-start; background: var(--soft); color: var(--accent); font-weight: 800; font-size: 0.8rem; padding: 3px 12px; border-radius: 999px; }
+    .meta { margin: 0; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .desc { margin: 0; }
+    .video { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; }
+    .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .watch { margin: -4px 0 0; font-size: 0.9rem; }
+    .shot { margin: 0; }
+    .shot img { width: 100%; border-radius: 12px; border: 1px solid var(--border); display: block; }
+    .shot figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+    .reflection { background: var(--soft); border-left: 4px solid var(--primary); border-radius: 10px; padding: 12px 16px; }
+    .reflection h4 { margin: 0 0 4px; font-size: 0.95rem; color: var(--accent); }
+    .reflection p { margin: 0; }
+    .project .btn { align-self: flex-start; margin-top: 4px; }
+
+    /* ---------- Reflection / skills / resources ---------- */
+    .prose { max-width: 75ch; font-size: 1.05rem; }
+    .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 0; }
+    .chips li { background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 8px 16px; font-weight: 600; box-shadow: var(--shadow); }
+    .res-grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+    .res-grid h3 { margin: 0 0 8px; }
+    .res-grid ul { margin: 0; padding-left: 20px; }
+    .res-grid li { margin-bottom: 6px; }
+    .ai-note { border-left: 4px solid var(--primary); background: var(--soft); padding: 14px 18px; border-radius: 10px; margin-top: 24px; }
+    .ai-note h3 { margin: 0 0 4px; font-size: 1rem; color: var(--accent); }
+    .ai-note p { margin: 0; }
+
+    footer { margin-top: 72px; background: var(--primary-dark); color: #fff; padding: 28px 0; text-align: center; }
+    footer p { margin: 0; }
+
+    @media (max-width: 800px) {
+      .hero { padding: 40px 0 48px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .brand { display: none; }
+      .topnav ul { margin-left: 0; }
+      section { padding-top: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <nav class="topnav" aria-label="Main navigation">
+    <div class="container">
+      <a class="brand" href="#home">A210602 e-Portfolio</a>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#labs">Labs</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#reflection">Reflection</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#resources">Resources</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Mobile Programming e-Portfolio</p>
+        <h1>MUHAMMAD AFIF AFNAN BIN MOHD ZAILANI</h1>
+        <!-- EDIT: rewrite this introduction in your own words -->
+        <p class="lead">I am a CS-NT student at FTSM, UKM, learning to build Android apps with Kotlin and Jetpack Compose. This portfolio shows my journey from a static screen in Lab 1 to QuizShake, a connected quiz app with a database, an internet API, the cloud and a motion sensor. My goal is to build useful apps that make learning easier for students.</p>
+        <p class="sdg-line"><span class="sdg-badge">SDG 4</span> <strong>Quality Education</strong> &ndash; because QuizShake helps students practise with instant feedback and track their own progress.</p>
+        <div class="cta">
+          <a class="btn" href="#projects">View my projects</a>
+          <a class="btn btn-ghost" href="#labs">See my labs</a>
+        </div>
+      </div>
+      <aside class="profile" aria-label="Student profile">
+        <h2>Student profile</h2>
+        <dl>
+          <dt>Name</dt><dd>MUHAMMAD AFIF AFNAN BIN MOHD ZAILANI</dd>
+          <dt>Matric No.</dt><dd>A210602</dd>
+          <dt>Programme</dt><dd>CS-NT</dd>
+          <dt>Instructor</dt><dd>DR. NORIZAL</dd>
+        </dl>
+        <h2>Learning goals</h2>
+        <ul>
+            <li>Understand state, navigation and app architecture (UI, ViewModel, Repository).</li>
+            <li>Connect apps to local storage, web APIs, the cloud and device sensors.</li>
+            <li>Explain and change my own code with confidence.</li>
+        </ul>
+      </aside>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="labs">
+      <div class="container">
+        <h2>Lab Submissions</h2>
+        <p class="section-intro">Five labs that built QuizShake step by step: layout, interaction, Material Design, navigation and a Room database. Each card has my demo video and a short reflection.</p>
+        <div class="grid">
+      <article class="card" aria-labelledby="lab1-title">
+        <span class="tag">Lab 1</span>
+        <h3 id="lab1-title">Lab 1: UI</h3>
+        <p class="desc">A static QuizShake home screen built with Row, Column and Box in Jetpack Compose, modelled on the layout of Quizlet.</p>
+        <figure class="shot"><img src="screenshots/lab1.png" alt="Screenshot of the QuizShake home screen layout built in Lab 1" loading="lazy" onerror="this.closest('figure').hidden=true"><figcaption>Lab 1 screenshot</figcaption></figure>
+        <div class="video"><iframe src="https://www.youtube.com/embed/5GBJo-vR7JQ" title="Lab 1: UI demo video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="watch"><a href="https://youtu.be/5GBJo-vR7JQ" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+        <div class="reflection"><h4>Reflection</h4><p>I learned how Row, Column and Box place elements, and how modifiers such as padding, clip and background shape each component. Rebuilding the layout of a real app made me notice small details like spacing and rounded corners. My first build failed because an icon library was missing, so I learned to read import errors carefully.</p></div>
+      </article>
+      <article class="card" aria-labelledby="lab2-title">
+        <span class="tag">Lab 2</span>
+        <h3 id="lab2-title">Lab 2: Interaction</h3>
+        <p class="desc">Added a TextField and a Button so the app greets the user by name, using remember and mutableStateOf.</p>
+        <figure class="shot"><img src="screenshots/lab2.png" alt="Screenshot of the QuizShake welcome card with a name text field and button from Lab 2" loading="lazy" onerror="this.closest('figure').hidden=true"><figcaption>Lab 2 screenshot</figcaption></figure>
+        <div class="video"><iframe src="https://www.youtube.com/embed/wXpqmF9NsW4" title="Lab 2: Interaction demo video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="watch"><a href="https://youtu.be/wXpqmF9NsW4" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+        <div class="reflection"><h4>Reflection</h4><p>State was the key idea: when a value changes, Compose recomposes and the screen updates by itself. I used state hoisting so the text field and the greeting share the same name. Explaining recomposition in my video helped me check that I really understood it.</p></div>
+      </article>
+      <article class="card" aria-labelledby="lab3-title">
+        <span class="tag">Lab 3</span>
+        <h3 id="lab3-title">Lab 3: Material Design</h3>
+        <p class="desc">Applied a custom Material 3 theme (colours, typography and shapes), Card layouts and an expandable card using animateContentSize.</p>
+        <figure class="shot"><img src="screenshots/lab3.png" alt="Screenshot of the QuizShake home screen with the dark navy Material theme from Lab 3" loading="lazy" onerror="this.closest('figure').hidden=true"><figcaption>Lab 3 screenshot</figcaption></figure>
+        <div class="video"><iframe src="https://www.youtube.com/embed/UPm58LThGic" title="Lab 3: Material Design demo video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="watch"><a href="https://youtu.be/UPm58LThGic" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+        <div class="reflection"><h4>Reflection</h4><p>A central theme means colours and text styles are defined once and every screen inherits them, so changing one colour updates the whole app. I based the palette on the dark navy look of Quizlet. Animating the card height showed me how a small animation makes the interface feel smoother.</p></div>
+      </article>
+      <article class="card" aria-labelledby="lab4-title">
+        <span class="tag">Lab 4</span>
+        <h3 id="lab4-title">Lab 4: Navigation</h3>
+        <p class="desc">Built a multi-screen app with Navigation Compose and shared data between screens using one ViewModel and a data class.</p>
+        <figure class="shot"><img src="screenshots/lab4.png" alt="Screenshot of the QuizShake quiz screen reached through navigation in Lab 4" loading="lazy" onerror="this.closest('figure').hidden=true"><figcaption>Lab 4 screenshot</figcaption></figure>
+        <div class="video"><iframe src="https://www.youtube.com/embed/Y5kZyd4jv70" title="Lab 4: Navigation demo video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="watch"><a href="https://youtu.be/Y5kZyd4jv70" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+        <div class="reflection"><h4>Reflection</h4><p>Routes decide which screen is shown, while the ViewModel holds the data, so screens only display state and send events up. I tested this by rotating the emulator and seeing my quiz progress stay. At first my package name did not match the project, which crashed the app until I fixed it.</p></div>
+      </article>
+      <article class="card" aria-labelledby="lab5-title">
+        <span class="tag">Lab 5</span>
+        <h3 id="lab5-title">Lab 5: Room</h3>
+        <p class="desc">Added Room with an Entity, DAO, Database and Repository so quiz attempts and saved questions stay after the app is closed.</p>
+        <figure class="shot"><img src="screenshots/lab5.png" alt="Screenshot of the Database Inspector showing the quiz_attempts table from Lab 5" loading="lazy" onerror="this.closest('figure').hidden=true"><figcaption>Lab 5 screenshot</figcaption></figure>
+        <div class="video"><iframe src="https://www.youtube.com/embed/jWeNhN14rTs" title="Lab 5: Room demo video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="watch"><a href="https://youtu.be/jWeNhN14rTs" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+        <div class="reflection"><h4>Reflection</h4><p>I learned that a ViewModel only keeps data in memory, while Room stores it on the device. The DAO returns a Flow, so the screen updates automatically when the table changes. Checking the tables in Database Inspector proved that the data was really saved.</p></div>
+      </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <h2>Project Submissions</h2>
+        <p class="section-intro">Two versions of QuizShake, my app for SDG 4: Quality Education. Project 2 adds live data from the internet, cloud sharing and a motion sensor.</p>
+        <div class="grid two">
+      <article class="card project" aria-labelledby="project1-title">
+        <span class="tag">Project 1</span>
+        <h3 id="project1-title">Project 1: QuizShake</h3>
+        <p class="meta">Lab 4 + working features &middot; SDG 4: Quality Education</p>
+        <p class="desc"><strong>Problem statement:</strong> Many students revise by only re-reading notes, so they cannot see their weak subjects or stay motivated. QuizShake gives short quizzes with instant feedback, points and progress tracking to support SDG 4.</p>
+        <figure class="shot"><img src="screenshots/project1.png" alt="Screenshot of the QuizShake progress screen from Project 1" loading="lazy" onerror="this.closest('figure').hidden=true"><figcaption>Project 1 screenshot</figcaption></figure>
+        <div class="video"><iframe src="https://www.youtube.com/embed/_IETXwIsLOQ" title="Project 1: QuizShake VSR video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="watch"><a href="https://youtu.be/_IETXwIsLOQ" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+        <div class="reflection"><h4>Lessons learned</h4><p>Keeping all app data in one ViewModel made it easy to share state between five screens. I also learned that the package name in every file must match the project, because a mismatch crashed my app with a ClassNotFoundException. Adding a way for users to save questions showed me how data added on one screen can appear on another.</p></div>
+        <!-- EDIT: replace YOUR-USERNAME with your GitHub username -->
+        <a class="btn" href="https://github.com/YOUR-USERNAME/A210602_Afnan_DrNorizal_Project1" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="18" height="18" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> View on GitHub</a>
+      </article>
+      <article class="card project" aria-labelledby="project2-title">
+        <span class="tag">Project 2</span>
+        <h3 id="project2-title">Project 2: QuizShake</h3>
+        <p class="meta">Lab 5 + API + Sensors + Cloud &middot; SDG 4: Quality Education</p>
+        <p class="desc"><strong>Problem statement:</strong> Students need fresh questions and a reason to keep practising, and their progress should not disappear when the app closes. The new QuizShake loads live trivia from the internet, saves progress with Room, shares scores through Firebase Firestore and lets students shake the phone to continue.</p>
+        <figure class="shot"><img src="screenshots/project2.png" alt="Screenshot of the QuizShake Live Trivia and Leaderboard screens from Project 2" loading="lazy" onerror="this.closest('figure').hidden=true"><figcaption>Project 2 screenshot</figcaption></figure>
+        <div class="video"><iframe src="https://www.youtube.com/embed/OBc9LmHC3ss" title="Project 2: QuizShake VSR video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="watch"><a href="https://youtu.be/OBc9LmHC3ss" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+        <div class="reflection"><h4>Lessons learned</h4><p>Setting up Retrofit, KSP and Firebase taught me to read Gradle errors carefully. The Open Trivia API allows one request every five seconds, so I handled rate limits and offline errors. Testing the shake sensor in an emulator was hard, so I learned to tune the threshold and to register and unregister the sensor with the lifecycle.</p></div>
+        <!-- EDIT: replace YOUR-USERNAME with your GitHub username -->
+        <a class="btn" href="https://github.com/YOUR-USERNAME/A210602_Afnan_DrNorizal_Project2" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="18" height="18" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> View on GitHub</a>
+      </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="reflection">
+      <div class="container">
+        <h2>Reflection &amp; Learning Journey</h2>
+        <!-- EDIT: personalise this reflection with your own experience -->
+        <p class="prose">In Lab 1 I only arranged static elements on a screen. By Project 2 I was connecting state, navigation, a local database, a web API, a cloud database and a sensor in one app, and I learned that a clean structure (UI, ViewModel, Repository) makes each new feature easier to add. The hardest parts were setup problems such as package names, Gradle plugins and emulator issues, but each one taught me to read error messages and logs patiently. Through QuizShake I also saw how small tools like instant feedback, progress tracking and shared scores can support SDG 4 by making practice more engaging, and next I want to add sign-in and stricter Firestore rules so the community features are safer.</p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <h2>Skills &amp; Tech Stack</h2>
+        <p class="section-intro">Technologies I used in my labs and projects.</p>
+        <ul class="chips">
+        <li>Kotlin</li>
+        <li>Jetpack Compose</li>
+        <li>Material Design 3</li>
+        <li>Navigation Compose</li>
+        <li>ViewModel</li>
+        <li>StateFlow and Coroutines</li>
+        <li>Room (with KSP)</li>
+        <li>Retrofit and Gson</li>
+        <li>Firebase Cloud Firestore</li>
+        <li>Accelerometer (SensorManager)</li>
+        <li>Android Studio</li>
+        <li>Git and GitHub</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="resources">
+      <div class="container">
+        <h2>Resources &amp; References</h2>
+        <div class="res-grid">
+          <div>
+            <h3>APIs, libraries and references</h3>
+            <ul>
+        <li><a href="https://opentdb.com/api_config.php" target="_blank" rel="noopener noreferrer">Open Trivia Database API (CC BY-SA 4.0)</a></li>
+        <li><a href="https://square.github.io/retrofit/" target="_blank" rel="noopener noreferrer">Retrofit</a></li>
+        <li><a href="https://github.com/google/gson" target="_blank" rel="noopener noreferrer">Gson</a></li>
+        <li><a href="https://developer.android.com/training/data-storage/room" target="_blank" rel="noopener noreferrer">Room (Android Jetpack)</a></li>
+        <li><a href="https://firebase.google.com/docs/firestore" target="_blank" rel="noopener noreferrer">Firebase Cloud Firestore</a></li>
+        <li><a href="https://developer.android.com/compose" target="_blank" rel="noopener noreferrer">Jetpack Compose</a></li>
+        <li><a href="https://developer.android.com/develop/ui/compose/navigation" target="_blank" rel="noopener noreferrer">Navigation Compose</a></li>
+        <li><a href="https://m3.material.io" target="_blank" rel="noopener noreferrer">Material Design 3</a></li>
+        <li><a href="https://developer.android.com/courses/android-basics-compose/course" target="_blank" rel="noopener noreferrer">Android Basics with Compose (codelabs)</a></li>
+        <li><a href="https://quizlet.com" target="_blank" rel="noopener noreferrer">Quizlet (layout and colour inspiration for QuizShake)</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Code repositories</h3>
+            <!-- EDIT: replace YOUR-USERNAME with your GitHub username -->
+            <ul>
+        <li><a href="https://github.com/YOUR-USERNAME/A210602_Afnan_DrNorizal_Project1" target="_blank" rel="noopener noreferrer">Project 1 repository (QuizShake)</a></li>
+        <li><a href="https://github.com/YOUR-USERNAME/A210602_Afnan_DrNorizal_Project2" target="_blank" rel="noopener noreferrer">Project 2 repository (QuizShake)</a></li>
+        <li><a href="https://github.com/YOUR-USERNAME/A210602_Afnan_DrNorizal_Labs" target="_blank" rel="noopener noreferrer">Labs 1 to 5 repository</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="ai-note">
+          <h3>AI assistance acknowledgement</h3>
+          <p>I used Claude, an AI assistant from Anthropic, to help write, debug and explain code and to draft parts of this portfolio. I tested the code myself and studied it so that I can explain and change it. This page was also generated with AI assistance and edited by me.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year">2026</span> MUHAMMAD AFIF AFNAN BIN MOHD ZAILANI &middot; A210602 &middot; CS-NT, FTSM UKM</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var links = document.querySelectorAll('.topnav li a');
+      var byId = {};
+      links.forEach(function (l) { byId[l.getAttribute('href').slice(1)] = l; });
+
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            links.forEach(function (l) { l.classList.remove('active'); l.removeAttribute('aria-current'); });
+            var current = byId[entry.target.id];
+            if (current) { current.classList.add('active'); current.setAttribute('aria-current', 'true'); }
+          });
+        }, { rootMargin: '-35% 0px -60% 0px' });
+        Object.keys(byId).forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) observer.observe(el);
+        });
+      }
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
